@@ -1,16 +1,29 @@
 # Moses Ḥayyim Luzzatto (Ramḥal), *Ma'aseh Shimshon*
 
 Hebrew text with an English translation line by line, for [Open Seforim](https://openseforim.org).
-Site: <https://openseforim.org/maaseh-shimshon/>. Pilot published 10-Dec-2026; the rest of the play is next.
+Site: <https://openseforim.org/maaseh-shimshon/>. Pilot published 10-Dec-2026; the whole play 10-Dec-2026.
 
 ## Status
 
 | Part | Contents | Verse lines | State |
 |---|---|---|---|
 | 1 | The speakers; Act 1, scenes 1–4 (pp. 4–9 of the edition) | 102 | Hebrew compared with the scan; translated; built |
-| — | Act 1, scenes 5–15 | 446 | not started |
-| — | Act 2, scenes 1–7 | 202 | not started |
-| — | Act 3, scenes 1–7 | 310 | not started |
+| 2 | Act 1, scenes 5–10 (pp. 9–20) | 258 | the same |
+| 3 | Act 1, scenes 11–15 (pp. 20–26) | 158 | the same |
+| 4 | Act 2 (pp. 27–35) | 202 | the same |
+| 5 | Act 3, scenes 1–5 (pp. 36–46) | 233 | the same |
+| 6 | Act 3, scenes 6–7 (pp. 47–49) | 77 | the same |
+
+Parts 2–6 were translated by four Claude subagents (Opus) from `BRIEF.md`; each compared its Hebrew with the
+scan PDF and wrote `data/part-NN.fixes.json` (typing faults and page starts) and `data/part-NN.ed.en.json`
+(English of the editor's notes).
+
+Open points: (1) the numbers of the editor's notes from 18 on are one higher than in the print, because the
+typed text counts a note of the Project Ben-Yehuda team as 17; (2) the print has one more note of Ginzburg
+(his 62, on Act 3 scene 7, "my days have turned to ruins") that the typed text lacks: its content is in the ⚠
+note of part 6; (3) the print divides three lines differently (part 4 line 69, part 5 line 188, and the row
+"(לנערו) אנא המישני" in part 6); (4) typing faults in the Hebrew of the editor's notes 47 and 52 are not
+corrected; (5) part 3 line 99, סתום or כתום in the scan.
 
 The whole play: 1,030 lines of verse, 288 other rows (headings, speakers, stage directions, the front matter),
 19,670 Hebrew letters, 62 notes of the editor.

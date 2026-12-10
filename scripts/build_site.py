@@ -43,11 +43,42 @@ HEAD = """<!doctype html>
 """
 
 
+def load_extra():
+    """The files that the translator of a part writes beside its English:
+    data/part-NN.fixes.json   {"fixes": [[wrong, right], ...], "pages": {"10": "first words of the row"}}
+    data/part-NN.ed.en.json   {"15": "English of the editor's note 15", ...}"""
+    extra = {"fixes": [], "pages": {}, "ed": {}}
+    for f in sorted((ROOT / "data").glob("part-*.fixes.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        extra["fixes"] += [tuple(x) for x in d.get("fixes", [])]
+        extra["pages"].update({int(k): v for k, v in d.get("pages", {}).items()})
+    for f in sorted((ROOT / "data").glob("part-*.ed.en.json")):
+        extra["ed"].update(json.loads(f.read_text(encoding="utf-8")))
+    return extra
+
+
+EXTRA = load_extra()
+
+
+def show_part(num):
+    """Print the Hebrew of a part as the builder sees it: one block after the other, verse lines numbered."""
+    n = 0
+    for i, h in enumerate(hebrew_blocks(*C.PARTS[num][2:])):
+        calls = f"   editor's note calls (line index, note): {h['calls']}" if h["calls"] else ""
+        print(f"--- block {i}: {h['kind']}, act {h['act']} scene {h['scene']}, {len(h['lines'])} line(s){calls}")
+        for t in h["lines"]:
+            if h["kind"] == "verse":
+                n += 1
+                print(f"{n:4d}  {t}")
+            else:
+                print(f"      {t}")
+
+
 def hebrew_blocks(first, last):
     """The blocks of a part, with the typing faults corrected; the speakers' list and the description as one block each."""
     nfc = lambda s: unicodedata.normalize("NFC", s)  # one order for the vowel points
     raw = nfc(json.dumps(json.loads((ROOT / "data" / "he_all.json").read_text(encoding="utf-8")), ensure_ascii=False))
-    for wrong, right in C.FIXES:
+    for wrong, right in C.FIXES + EXTRA["fixes"]:
         wrong, right = nfc(wrong), nfc(right)
         if raw.count(wrong) != 1:
             sys.exit(f"fix not found once ({raw.count(wrong)} times): {wrong}")
@@ -86,8 +117,9 @@ def fmt_en(text):
 
 
 def page_of(text):
-    for p, start in C.PAGES.items():
-        if text.startswith(start):
+    text = unicodedata.normalize("NFC", text)
+    for p, start in list(C.PAGES.items()) + list(EXTRA["pages"].items()):
+        if text.startswith(unicodedata.normalize("NFC", start)):
             return p
     return None
 
@@ -155,6 +187,9 @@ def part_page(num, ed_he, ed_en):
     note_rows = "\n".join(
         f'<li id="n{k}" data-label="note ⚠{k}"><a href="#r{k}">⚠{k}</a> <span lang="he" dir="rtl" class="he-inline">'
         f'{e(v["he"])}</span> — {e(v["note"], quote=False)}</li>' for k, v in notes.items())
+    ed_lead = ("<p>From note 18 on, the number here is one higher than the number in the 1927 edition: the typed text "
+               "counts a note of the Project Ben-Yehuda team as note 17.</p>"
+               if any(int(c) >= 17 for c in he_calls) else "")
     ed_rows = "\n".join(
         f'<li id="e{c}" data-label="the editor\'s note {c}"><a class="back" href="#c{c}" title="back to the text"><b>{c}</b> ↑</a> {e(ed_en[str(c)], quote=False)}'
         f'<p class="ed-he" lang="he" dir="rtl">{e(ed_he[str(c)], quote=False)}</p></li>' for c in he_calls)
@@ -186,6 +221,7 @@ of the edition. "p. 5" is the start of a page of the edition, with a link to the
 {note_rows}
 </ul>
 <h2>The editor's notes (S. Ginzburg, 1927)</h2>
+{ed_lead}
 <ul class="notes ednotes">
 {ed_rows}
 </ul>
@@ -255,8 +291,17 @@ def main():
     background_page()
     ed_he = json.loads((ROOT / "data" / "ed_notes.he.json").read_text(encoding="utf-8"))
     ed_en = json.loads((ROOT / "data" / "ed_notes.en.json").read_text(encoding="utf-8"))
-    for k in C.PARTS:
-        part_page(k, ed_he, ed_en)
+    ed_en.update(EXTRA["ed"])
+    if len(sys.argv) > 2 and sys.argv[1] == "--show":
+        return show_part(int(sys.argv[2]))
+    if len(sys.argv) > 2 and sys.argv[1] == "--check":  # one part only: counts, note calls; writes its page
+        return part_page(int(sys.argv[2]), ed_he, ed_en)
+    for k in list(C.PARTS):
+        if (ROOT / "data" / f"part-{k:02d}.en.txt").exists():
+            part_page(k, ed_he, ed_en)
+        else:
+            print(f"part {k}: no English yet, left out")
+            del C.PARTS[k]
     index_page()
     (ROOT / "docs" / "work.json").write_text(json.dumps(C.WORK, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tool = ROOT.parent / "openseforim-site" / "tools" / "postbuild.py"

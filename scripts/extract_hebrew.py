@@ -95,6 +95,10 @@ def parse():
             else:
                 add("prose", l)
             continue
+        m = re.match(r"^([א-ת]+) \}\s*(\d+)?\s*(.*)$", l)  # two speakers at once: "name } line"
+        if m:
+            add("speaker", m.group(1) + " }" + (m.group(2) or ""))
+            l = m.group(3)
         # a speaker's name (without vowel points) at the start of a line
         m = re.match(r"^([א-ת ]+?)\s+(\(.*|\[.*|\S*[ְ-ּ].*)$", l)
         if m and not NIQ.search(m.group(1)):

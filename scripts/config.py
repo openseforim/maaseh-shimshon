@@ -13,8 +13,26 @@ PARTS = {
         "The list of speakers and the figures of the allegory; Samson calls on Might in the camp of Dan; Desire "
         "aims at Samson's heart; Samson sees the woman of Timnah and asks his father for her",
         (0, 0), (1, 4)),
+    2: ("Act 1, scenes 5–10",
+        "The lion on the way to Timnah; Samson and the woman of Timnah; the honey in the lion; the wedding feast and "
+        "the riddle; the Philistines threaten the woman; Deceit and Desire come to her",
+        (1, 5), (1, 10)),
+    3: ("Act 1, scenes 11–15",
+        "The woman weeps and presses Samson, and he tells her the answer; she tells the Philistines; they answer the "
+        "riddle; Samson pays the wager and speaks against the deceit of women",
+        (1, 11), (1, 15)),
+    4: ("Act 2",
+        "Samson goes back to his wife; her father has given her to another; the fire in the fields; the men of Judah "
+        "bind Samson; the jawbone of the ass; the gates of Gaza",
+        (2, 0), (2, 7)),
+    5: ("Act 3, scenes 1–5",
+        "The Philistines and Delilah; the palace of Bribery; Delilah binds Samson three times and learns his secret",
+        (3, 0), (3, 5)),
+    6: ("Act 3, scenes 6–7",
+        "Samson in the prison; the feast of the Philistines and the death of Samson",
+        (3, 6), (3, 7)),
 }
-PLAN = "Not yet translated: Act 1 from scene 5, Acts 2 and 3."
+PLAN = ""
 
 # Printed page -> the first words of the row on which the page starts (checked on the scan).
 PAGES = {
@@ -81,7 +99,7 @@ each was checked against the Hebrew text of the verse. Verse numbers are those o
 WORK = {"schema": 1, "slug": SLUG, "order": 26, "kind": "translation",
         "title": "Moses Ḥayyim Luzzatto, *Ma'aseh Shimshon*", "short_title": "*Ma'aseh Shimshon*",
         "title_he": TITLE_HE, "author": "Moses Ḥayyim Luzzatto (Ramḥal, 1707–1746)", "source_lang": "Hebrew",
-        "status_label": "In progress · the speakers and Act 1, scenes 1–4",
+        "status_label": "Complete · 3 acts, 1,030 lines of verse",
         "start": "part-01.html", "start_label": "Act 1",
         "summary": "Ramḥal's play on Samson, written in his youth: Hebrew verse with an English translation line "
                    "by line.",
