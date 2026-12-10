@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this edition, please cite it as below."
+title: "Moses Ḥayyim Luzzatto, Ma'aseh Shimshon: reading edition with English translation"
+type: dataset
+authors:
+  - family-names: Brand
+    given-names: Ezra
+abstract: "Ramḥal's play on Samson, written in his youth: Hebrew verse with an English translation line by line. Line-aligned Hebrew and English; the typed Hebrew text compared with the scan."
+license: CC-BY-SA-4.0
+url: "https://openseforim.org/maaseh-shimshon/"
+repository-code: "https://github.com/openseforim/maaseh-shimshon"
+keywords:
+  - "Judaica"
+  - "Hebrew"
+  - "digital humanities"
+  - "translation"
+  - "digital edition"
