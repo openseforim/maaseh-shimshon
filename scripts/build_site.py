@@ -155,6 +155,12 @@ def part_page(num, ed_he, ed_en):
         sys.exit("alignment errors; no page written")
 
     rows, n, page, act, scene = [], 0, None, 0, 0
+    # the printed page on which this part starts: the last page start before its first block
+    before = hebrew_blocks((0, 0), C.PARTS[num][3])
+    for b in before[:len(before) - len(hb)]:
+        for hl in b["lines"]:
+            page = page_of(hl) or page
+    first_row = True
     for h, x in zip(hb, en):
         kind = h["kind"]
         calls = {}
@@ -168,8 +174,14 @@ def part_page(num, ed_he, ed_en):
             pg = ""
             if p:
                 page = p
-                pg = (f'<a class="pg" href="{C.SCAN.format(p + C.PDF_OFFSET)}" title="page {p} of the 1927 edition, '
-                      f'in the scan">p. {p}</a>')
+            if p or (first_row and page):
+                pg = (f'<a class="pg" href="{C.SCAN.format(page + C.PDF_OFFSET)}" data-scan-img="scans/p{page:02d}.jpg" '
+                      f'data-scan-label="p. {page}" title="page {page} of the 1927 edition: show the scan">p. {page}</a>')
+            first_row = False
+            if kind in ("act", "scene") and i == 0 and (h["act"], h["scene"]) in C.BY_ANCHORS:
+                what = "scene" if kind == "scene" else "act"
+                pg += (f'<a class="by self" href="https://benyehuda.org/read/{C.BY_ID}#ch{C.BY_ANCHORS[(h["act"], h["scene"])]}" '
+                       f'title="this {what} on Project Ben-Yehuda">Ben-Yehuda ↗</a>')
             hcall = "".join(f'<a class="ed" href="#e{c}">{c}</a>' for c in calls.get(i, []))
             if kind == "verse":
                 n += 1
@@ -195,6 +207,8 @@ def part_page(num, ed_he, ed_en):
         f'<p class="ed-he" lang="he" dir="rtl">{e(ed_he[str(c)], quote=False)}</p></li>' for c in he_calls)
     keys = sorted(C.PARTS)
     i = keys.index(num)
+    a0 = C.BY_ANCHORS.get(tuple(C.PARTS[num][2]))
+    by_start = f"#ch{a0}" if a0 else ""
     prev = f'<a href="part-{keys[i - 1]:02d}.html" rel="prev">← Part {keys[i - 1]}</a>' if i > 0 else ""
     nxt = f'<a href="part-{keys[i + 1]:02d}.html" rel="next">Part {keys[i + 1]} →</a>' if i + 1 < len(keys) else ""
     pn = f'<span class="pn">{prev}{nxt}</span>' if prev or nxt else ""
@@ -203,7 +217,7 @@ def part_page(num, ed_he, ed_en):
 <p class="title-he" lang="he" dir="rtl">{C.TITLE_HE}</p>
 <h1>{e(title)}</h1>
 <p class="sub">{e(subtitle)}</p>
-<p class="srclink"><a href="https://benyehuda.org/read/{C.BY_ID}">The Hebrew text on Project Ben-Yehuda ↗</a></p>
+<p class="srclink"><a href="https://benyehuda.org/read/{C.BY_ID}{by_start}">The Hebrew text of this part on Project Ben-Yehuda ↗</a></p>
 <details class="about"><summary>About this text</summary>
 <p class="meta">{n} lines of verse. One row is one line of verse; the names of the speakers and the stage directions
 have rows of their own. References in <span class="ref">[gray brackets]</span> are the translator's identifications of

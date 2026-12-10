@@ -3,6 +3,15 @@
 SLUG = "maaseh-shimshon"
 TITLE_HE = "מעשה שמשון"
 BY_ID = 7800
+# Anchors of the acts and scenes on the Project Ben-Yehuda page (read 10-Dec-2026): (act, scene) -> id
+BY_ANCHORS = {
+    (1, 0): 54, (1, 1): 56, (1, 2): 126, (1, 3): 170, (1, 4): 242, (1, 5): 298, (1, 6): 336, (1, 7): 383,
+    (1, 8): 428, (1, 9): 486, (1, 10): 558, (1, 11): 946, (1, 12): 1068, (1, 13): 1187, (1, 14): 1213,
+    (1, 15): 1272, (2, 0): 1350, (2, 1): 1353, (2, 2): 1476, (2, 3): 1567, (2, 4): 1641, (2, 5): 1678,
+    (2, 6): 1747, (2, 7): 1834, (3, 0): 1883, (3, 1): 1885, (3, 2): 1953, (3, 3): 1976, (3, 4): 2021,
+    (3, 5): 2116, (3, 6): 2516, (3, 7): 2602,
+}
+FIRST_PAGE, LAST_PAGE = 4, 49   # printed pages of the play (the list of speakers is on p. 4)
 SCAN = "https://hebrewbooks.org/pdfpager.aspx?req=44075&pgnum={}"
 PDF_OFFSET = 10  # file page of the HebrewBooks PDF = printed page + 10 (the text begins on printed p. 5 = file page 15)
 

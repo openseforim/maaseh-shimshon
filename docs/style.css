@@ -114,8 +114,12 @@ header.home { max-width: 760px; }
 /* the call of an editor's note, and the start of a page of the edition */
 a.ed { font: .68rem system-ui, sans-serif; color: var(--muted); text-decoration: none; vertical-align: super; margin: 0 2px; }
 a.ed:hover { color: var(--accent); }
-a.pg { font: .68rem system-ui, sans-serif; color: var(--muted); text-decoration: none; margin-inline-start: .8em;
-  border: 1px solid var(--rule); border-radius: 3px; padding: 0 4px; white-space: nowrap; }
+a.pg, a.by { font: .72rem system-ui, sans-serif; color: var(--accent); text-decoration: none; margin-inline-start: .8em;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 1px 6px; white-space: nowrap; unicode-bidi: isolate;
+  direction: ltr; display: inline-block; }
+a.pg::after { content: " · scan"; }
+a.by { border-color: var(--rule); color: var(--muted); }
+a.pg:hover, a.by:hover { background: var(--hl); }
 .ednotes { list-style: none; padding-left: 0; }
 .ed-he { margin: .2em 0 0; font-family: "Noto Serif Hebrew", serif; text-align: right; color: var(--muted); }
 /* no half-lines here: references and note calls stay in the line */
