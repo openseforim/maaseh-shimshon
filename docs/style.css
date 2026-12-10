@@ -121,7 +121,10 @@ a.pg::after { content: " · scan"; }
 a.by { border-color: var(--rule); color: var(--muted); }
 a.pg:hover, a.by:hover { background: var(--hl); }
 .ednotes { list-style: none; padding-left: 0; }
-.ed-he { margin: .2em 0 0; font-family: "Noto Serif Hebrew", serif; text-align: right; color: var(--muted); }
+/* an editor's note: its number, then the Hebrew of the note, then the English (the source text comes first) */
+.ednotes li { display: grid; grid-template-columns: auto 1fr; column-gap: .6em; margin-bottom: .9em; }
+.ednotes li > p { grid-column: 2; margin: 0 0 .25em; }
+.ed-he { font-family: "Noto Serif Hebrew", serif; text-align: right; }
 /* no half-lines here: references and note calls stay in the line */
 .verse .row p > span { display: inline; }
 /* an editor's note: its number is the link back to the line */

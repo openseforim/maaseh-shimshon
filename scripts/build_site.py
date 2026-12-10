@@ -168,8 +168,9 @@ def part_page(num, ed_he, ed_en, write=True):
                "counts a note of the Project Ben-Yehuda team as note 17.</p>"
                if any(int(c) >= 17 for c in he_calls) else "")
     ed_rows = "\n".join(
-        f'<li id="e{c}" data-label="the editor\'s note {c}"><a class="back" href="#c{c}" title="back to the text"><b>{c}</b> ↑</a> {e(ed_en[str(c)], quote=False)}'
-        f'<p class="ed-he" lang="he" dir="rtl">{e(ed_he[str(c)], quote=False)}</p></li>' for c in he_calls)
+        f'<li id="e{c}" data-label="the editor\'s note {c}"><a class="back" href="#c{c}" title="back to the text"><b>{c}</b> ↑</a>'
+        f'<p class="ed-he" lang="he" dir="rtl">{e(ed_he[str(c)], quote=False)}</p>'   # the source text first
+        f'<p class="ed-en">{e(ed_en[str(c)], quote=False)}</p></li>' for c in he_calls)
     a0 = C.BY_ANCHORS.get(tuple(C.PARTS[num][2]))
     by_start = f"#ch{a0}" if a0 else ""
     pn = oslib.pager(sorted(C.PARTS), num, lambda k: f"part-{k:02d}.html", lambda k: f"Part {k}")
