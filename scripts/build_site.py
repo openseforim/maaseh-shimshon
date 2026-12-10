@@ -81,7 +81,7 @@ def read_english(path):
 def fmt_en(text):
     text = e(text, quote=False)
     text = re.sub(r"\[([^\]]+)\]", r'<span class="ref">[\1]</span>', text)
-    text = re.sub(r"\s*\{(\d+)\}", r'<a class="ed" href="#e\1" title="the editor\'s note \1">\1</a>', text)
+    text = re.sub(r"\s*\{(\d+)\}", r'<a class="ed" href="#e\1" id="c\1" title="the editor\'s note \1">\1</a>', text)
     return re.sub(r"\s*⚠(\d+)", r'<a class="warn" href="#n\1" id="r\1" title="uncertain rendering">⚠\1</a>', text)
 
 
@@ -156,7 +156,7 @@ def part_page(num, ed_he, ed_en):
         f'<li id="n{k}" data-label="note ⚠{k}"><a href="#r{k}">⚠{k}</a> <span lang="he" dir="rtl" class="he-inline">'
         f'{e(v["he"])}</span> — {e(v["note"], quote=False)}</li>' for k, v in notes.items())
     ed_rows = "\n".join(
-        f'<li id="e{c}" data-label="the editor\'s note {c}"><b>{c}.</b> {e(ed_en[str(c)], quote=False)}'
+        f'<li id="e{c}" data-label="the editor\'s note {c}"><a class="back" href="#c{c}" title="back to the text"><b>{c}</b> ↑</a> {e(ed_en[str(c)], quote=False)}'
         f'<p class="ed-he" lang="he" dir="rtl">{e(ed_he[str(c)], quote=False)}</p></li>' for c in he_calls)
     keys = sorted(C.PARTS)
     i = keys.index(num)
