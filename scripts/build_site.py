@@ -1,6 +1,9 @@
 """Build the Ma'aseh Shimshon reader: docs/part-NN.html, docs/index.html, docs/work.json.
 
-Usage: py -3.13 scripts/build_site.py
+Usage: py -3.13 scripts/build_site.py              the whole reader
+       py -3.13 scripts/build_site.py --show NN    print the Hebrew of part NN as the build sees it
+       py -3.13 scripts/build_site.py --check NN   check part NN (counts, note calls, ⚠ marks); writes no file
+The parts that the verse readers share are in openseforim-site/tools/oslib.py ("line-aligned readers").
 
 Inputs (in data/):
   he_all.json          from extract_hebrew.py: blocks (kind, act, scene, lines, calls)
@@ -15,7 +18,6 @@ The script stops if the English and Hebrew block or line counts do not agree, or
 import html
 import json
 import re
-import subprocess
 import unicodedata
 import sys
 from pathlib import Path
@@ -27,20 +29,9 @@ ROOT = Path(__file__).resolve().parent.parent
 e = html.escape
 HEADS = {"title", "act", "scene", "speaker", "stage"}
 
-HEAD = """<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Hebrew:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="/assets/os.css">
-<script src="/assets/os.js" defer></script>
-</head>
-<body>
-"""
+sys.path.insert(0, str(ROOT.parent / "openseforim-site" / "tools"))
+import oslib  # noqa: E402  (the shared build library: openseforim-site/tools/oslib.py)
+HEAD, read_english = oslib.HEAD_LINES, oslib.read_lines
 
 
 def load_extra():
@@ -95,25 +86,10 @@ def hebrew_blocks(first, last):
     return out
 
 
-def read_english(path):
-    blocks, cur = [], []
-    for raw in path.read_text(encoding="utf-8").split("\n"):
-        line = raw.strip()
-        if line:
-            cur.append(line)
-        elif cur:
-            blocks.append(cur)
-            cur = []
-    if cur:
-        blocks.append(cur)
-    return blocks
-
-
 def fmt_en(text):
-    text = e(text, quote=False)
-    text = re.sub(r"\[([^\]]+)\]", r'<span class="ref">[\1]</span>', text)
+    text = oslib.fmt_ref(text)
     text = re.sub(r"\s*\{(\d+)\}", r'<a class="ed" href="#e\1" id="c\1" title="the editor\'s note \1">\1</a>', text)
-    return re.sub(r"\s*⚠(\d+)", r'<a class="warn" href="#n\1" id="r\1" title="uncertain rendering">⚠\1</a>', text)
+    return oslib.fmt_warn(text)
 
 
 def page_of(text):
@@ -124,19 +100,13 @@ def page_of(text):
     return None
 
 
-def part_page(num, ed_he, ed_en):
+def part_page(num, ed_he, ed_en, write=True):
     title, subtitle, first, last = C.PARTS[num]
     stem = f"part-{num:02d}"
     hb = hebrew_blocks(first, last)
     en = read_english(ROOT / "data" / f"{stem}.en.txt")
     notes = json.loads((ROOT / "data" / f"{stem}.notes.json").read_text(encoding="utf-8"))
-    bad = len(hb) != len(en)
-    if bad:
-        print(f"block count: Hebrew {len(hb)}, English {len(en)}")
-    for i, (h, x) in enumerate(zip(hb, en)):
-        if len(h["lines"]) != len(x):
-            bad = True
-            print(f"block {i} ({h['kind']}): Hebrew {len(h['lines'])} lines, English {len(x)} lines: {x[0][:50]}")
+    bad = oslib.count_check([h["lines"] for h in hb], en, [h["kind"] for h in hb])
     text = "\n".join(l for x in en for l in x)
     he_calls = sorted(c for h in hb for _, c in h["calls"])
     en_calls = sorted(int(c) for c in re.findall(r"\{(\d+)\}", text))
@@ -147,10 +117,7 @@ def part_page(num, ed_he, ed_en):
         if str(c) not in ed_he or str(c) not in ed_en:
             bad = True
             print(f"editor's note {c}: no Hebrew or no English")
-    warn = re.findall(r"⚠(\d+)", text)
-    if sorted(warn) != sorted(notes):
-        bad = True
-        print(f"⚠ marks {warn} and notes {list(notes)} differ")
+    bad = oslib.warn_check(en, notes) or bad
     if bad:
         sys.exit("alignment errors; no page written")
 
@@ -196,22 +163,16 @@ def part_page(num, ed_he, ed_en):
                         f'<p class="en">{fmt_en(xl)}</p>'
                         f'<p class="he" lang="he" dir="rtl">{e(hl, quote=False)}{hcall}{pg}</p></div>')
         rows.append("</section>")
-    note_rows = "\n".join(
-        f'<li id="n{k}" data-label="note ⚠{k}"><a href="#r{k}">⚠{k}</a> <span lang="he" dir="rtl" class="he-inline">'
-        f'{e(v["he"])}</span> — {e(v["note"], quote=False)}</li>' for k, v in notes.items())
+    note_rows = oslib.warn_rows(notes, label=True)
     ed_lead = ("<p>From note 18 on, the number here is one higher than the number in the 1927 edition: the typed text "
                "counts a note of the Project Ben-Yehuda team as note 17.</p>"
                if any(int(c) >= 17 for c in he_calls) else "")
     ed_rows = "\n".join(
         f'<li id="e{c}" data-label="the editor\'s note {c}"><a class="back" href="#c{c}" title="back to the text"><b>{c}</b> ↑</a> {e(ed_en[str(c)], quote=False)}'
         f'<p class="ed-he" lang="he" dir="rtl">{e(ed_he[str(c)], quote=False)}</p></li>' for c in he_calls)
-    keys = sorted(C.PARTS)
-    i = keys.index(num)
     a0 = C.BY_ANCHORS.get(tuple(C.PARTS[num][2]))
     by_start = f"#ch{a0}" if a0 else ""
-    prev = f'<a href="part-{keys[i - 1]:02d}.html" rel="prev">← Part {keys[i - 1]}</a>' if i > 0 else ""
-    nxt = f'<a href="part-{keys[i + 1]:02d}.html" rel="next">Part {keys[i + 1]} →</a>' if i + 1 < len(keys) else ""
-    pn = f'<span class="pn">{prev}{nxt}</span>' if prev or nxt else ""
+    pn = oslib.pager(sorted(C.PARTS), num, lambda k: f"part-{k:02d}.html", lambda k: f"Part {k}")
     page_html = HEAD.format(title=f"{e(title)} — Luzzatto, Ma'aseh Shimshon") + f"""<header class="chapter">
 <nav class="crumb" aria-label="Parts"><span><a href="index.html">All parts</a> · Part {num}</span>{pn}</nav>
 <p class="title-he" lang="he" dir="rtl">{C.TITLE_HE}</p>
@@ -244,17 +205,16 @@ of the edition. "p. 5" is the start of a page of the edition, with a link to the
 </body>
 </html>
 """
-    (ROOT / "docs" / f"{stem}.html").write_text(page_html, encoding="utf-8")
-    print(f"wrote docs/{stem}.html: {len(hb)} blocks, {n} lines of verse, {len(notes)} ⚠ notes, "
+    if write:
+        (ROOT / "docs" / f"{stem}.html").write_text(page_html, encoding="utf-8")
+    print(f"{'wrote' if write else 'checked, not written:'} docs/{stem}.html: {len(hb)} blocks, {n} lines of verse, {len(notes)} ⚠ notes, "
           f"{len(he_calls)} editor's notes")
     return n
 
 
 def index_page():
-    sys.path.insert(0, str(ROOT.parent / "openseforim-site" / "tools"))
-    import toc
     items = [{"href": f"part-{k:02d}.html", "n": k, "title": e(v[0])} for k, v in sorted(C.PARTS.items())]
-    contents = toc.render([{"title": None, "sections": [{"label": "", "items": items}]}], note=C.PLAN or None)
+    contents = oslib.toc_flat(items, C.PLAN or None)
     page = HEAD.format(title="Moses Ḥayyim Luzzatto, Ma'aseh Shimshon: Hebrew and English") + f"""<header class="home">
 <h1>Moses Ḥayyim Luzzatto, <i>Ma'aseh Shimshon</i></h1>
 <p class="sub">The Story of Samson: a Hebrew play in verse, with an English translation line by line · <span lang="he" dir="rtl">{C.TITLE_HE}</span></p>
@@ -277,39 +237,21 @@ def index_page():
 
 def background_page():
     """docs/background.html from BACKGROUND.md, if the file is there."""
-    src = ROOT / "BACKGROUND.md"
-    if not src.exists():
-        return
-    import markdown
-    md = re.sub(r"^# .*\n", "", src.read_text(encoding="utf-8"), count=1)
-    body = markdown.markdown(md, extensions=["extra"])
-    page = HEAD.format(title="Background for the reader — Luzzatto, Ma'aseh Shimshon") + f"""<header class="chapter">
-<nav class="crumb" aria-label="Parts"><span><a href="index.html">All parts</a> · Background</span></nav>
-<p class="title-he" lang="he" dir="rtl">{C.TITLE_HE}</p>
-<h1>Background for the reader</h1>
-<p class="sub">Ramḥal and his play on Samson: the author, the form, the plot, the manuscript and the edition</p>
-</header>
-<article class="bgnote">
-{body}
-</article>
-<footer><nav class="crumb foot" aria-label="Parts"><span><a href="index.html">All parts</a></span></nav></footer>
-</body>
-</html>
-"""
-    (ROOT / "docs" / "background.html").write_text(page, encoding="utf-8")
-    print("wrote docs/background.html")
+    oslib.background_lines(ROOT, ROOT / "docs", "Luzzatto, Ma'aseh Shimshon", C.TITLE_HE,
+                           "Ramḥal and his play on Samson: the author, the form, the plot, the manuscript and "
+                           "the edition")
 
 
 def main():
     (ROOT / "docs").mkdir(exist_ok=True)
-    background_page()
     ed_he = json.loads((ROOT / "data" / "ed_notes.he.json").read_text(encoding="utf-8"))
     ed_en = json.loads((ROOT / "data" / "ed_notes.en.json").read_text(encoding="utf-8"))
     ed_en.update(EXTRA["ed"])
     if len(sys.argv) > 2 and sys.argv[1] == "--show":
         return show_part(int(sys.argv[2]))
-    if len(sys.argv) > 2 and sys.argv[1] == "--check":  # one part only: counts, note calls; writes its page
-        return part_page(int(sys.argv[2]), ed_he, ed_en)
+    if len(sys.argv) > 2 and sys.argv[1] == "--check":  # one part only: counts, note calls; writes no file
+        return part_page(int(sys.argv[2]), ed_he, ed_en, write=False)
+    background_page()
     for k in list(C.PARTS):
         if (ROOT / "data" / f"part-{k:02d}.en.txt").exists():
             part_page(k, ed_he, ed_en)
@@ -317,11 +259,8 @@ def main():
             print(f"part {k}: no English yet, left out")
             del C.PARTS[k]
     index_page()
-    (ROOT / "docs" / "work.json").write_text(json.dumps(C.WORK, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    tool = ROOT.parent / "openseforim-site" / "tools" / "postbuild.py"
-    if not tool.exists():
-        sys.exit(f"Open Seforim postbuild not found: {tool} (clone openseforim-site beside this repo)")
-    subprocess.run([sys.executable, str(tool), C.SLUG, str(ROOT / "docs")], check=True)
+    oslib.work_json(ROOT / "docs", C.WORK)
+    oslib.postbuild(C.SLUG, ROOT / "docs")
 
 
 if __name__ == "__main__":

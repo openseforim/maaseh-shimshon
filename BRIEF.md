@@ -28,8 +28,8 @@ Do not change any other file. Do not run git. Do not run `build_site.py` without
 - The English file must have the same number of blocks, and each block the same number of lines. One English line
   for one Hebrew line, in the same order. Do not join or split lines. When English word order needs a word from the
   next line, keep the change as small as possible.
-- `py -3.13 scripts\build_site.py --check NN` checks the counts, the note calls and the ⚠ marks, and writes only
-  the page of your part. Run it until it passes.
+- `py -3.13 scripts\build_site.py --check NN` checks the counts, the note calls and the ⚠ marks. It writes no
+  file. Run it until it passes.
 - `py -3.13 scripts\show_notes.py 15 16 17` prints the Hebrew of the editor's notes with those numbers.
 
 ## Translation rules (the owner's rules)
