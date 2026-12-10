@@ -1,0 +1,94 @@
+"""Settings of the Ma'aseh Shimshon reader, used by build_site.py."""
+
+SLUG = "maaseh-shimshon"
+TITLE_HE = "מעשה שמשון"
+BY_ID = 7800
+SCAN = "https://hebrewbooks.org/pdfpager.aspx?req=44075&pgnum={}"
+PDF_OFFSET = 10  # file page of the HebrewBooks PDF = printed page + 10 (the text begins on printed p. 5 = file page 15)
+
+# number: (title, subtitle, first (act, scene), last (act, scene)). Act 0 is the list of speakers and the author's
+# description of the figures.
+PARTS = {
+    1: ("The speakers, and Act 1, scenes 1–4",
+        "The list of speakers and the figures of the allegory; Samson calls on Might in the camp of Dan; Desire "
+        "aims at Samson's heart; Samson sees the woman of Timnah and asks his father for her",
+        (0, 0), (1, 4)),
+}
+PLAN = "Not yet translated: Act 1 from scene 5, Acts 2 and 3."
+
+# Printed page -> the first words of the row on which the page starts (checked on the scan).
+PAGES = {
+    4: "[ואלה",
+    5: "ראש א",
+    6: "יָפִיץ עֲנַן",
+    7: "אַךְ מֵיְיָ",
+    8: "וְתַאֲוַת לִבִּי",
+    9: "הָעֲרֵלִים",
+}
+
+# Typing faults of the Project Ben-Yehuda text, corrected after the scan (wrong, right). Each must be found once.
+FIXES = [
+    ("חוֹתן שִׁמְשׁוֹן", "חוֹתֵן שִׁמְשׁוֹן"),
+    ("כנפיים ככנפי", "כנפים ככנפי"),
+    ("הוֹי אַשֶׁת חָיִל", "הוֹי אֵשֶׁת חָיִל"),
+    ("קַשְׂקַשּׂים", "קַשְׂקַשִּׂים"),
+    ("יִתְחַדֵּש כָּעֵת", "יִתְחַדֵּשׁ כָּעֵת"),
+    ("עוּרו שְׂעִפַּי", "עוּרוּ שְׂעִפַּי"),
+    ("שׁמְשׁוֹן מוֹדָע", "שִׁמְשׁוֹן מוֹדָע"),
+    ("אִם מִשּׁמֵי", "אִם מִשְּׁמֵי"),
+    ("יִשּׁח לִפְנֵי", "יִשַּׁח לִפְנֵי"),
+    ("תִּשּׂא תְשׁוּאוֹת", "תִּשָּׂא תְשׁוּאוֹת"),
+    ("לַשּׁבִי", "לַשְּׁבִי"),
+    ("אֶשּׂא רַגְלַי", "אֶשָּׂא רַגְלַי"),
+    ("רָצוֹא וָשוֹב", "רָצוֹא וָשׁוֹב"),
+    ("אֶדְרשָׁה", "אֶדְרֹשָׁה"),
+    ("בַּל תּמְנַע", "בַּל תִּמְנַע"),
+    ("יַשּׂיגוּ", "יַשִּׂיגוּ"),
+]
+
+ABOUT = """Moses Ḥayyim Luzzatto (Ramḥal; Padua 1707 – Acre 1746), the author of <i>Mesillat Yesharim</i>, wrote
+<i>Ma'aseh Shimshon</i> ("The Story of Samson") in his youth, at about seventeen. It is a play in three acts on
+Judges 13–16, in unrhymed Hebrew verse on the Italian model, with rhymed lines at the end of each scene. Beside
+Samson, his father, the woman of Timnah, Delilah and the Philistines, four figures of allegory speak: Might, Desire,
+Deceit and Bribery. Luzzatto wrote the play as an example for his book on rhetoric, <i>Leshon Limmudim</i>. It stayed
+in manuscript for two hundred years, until Simon Ginzburg printed it in 1927."""
+
+INDEX_BODY = """<h2>The Hebrew text</h2>
+<ul>
+<li><b>Base text:</b> the first edition, by Simon Ginzburg (Tel Aviv: Dvir, 1927), made from the manuscript. Scan:
+<a href="https://hebrewbooks.org/44075">HebrewBooks 44075</a>. Ginzburg died in 1944.</li>
+<li><b>Typed text:</b> <a href="https://benyehuda.org/read/7800">Project Ben-Yehuda, work 7800</a> (public domain),
+with the vowel points and the editor's notes. Its page names as its source the anthology of Ḥ. Schirmann (Berlin:
+Schocken, 1934), which reprints the text and the notes of the 1927 edition. It was compared with the scan line by line, and its typing faults were
+corrected after the scan.</li>
+<li><b>The editor's notes:</b> Ginzburg's notes (readings of the manuscript, explanations of hard lines) are given
+after the text in Hebrew and English, with their numbers. A small number in the text is the call of such a note.</li>
+</ul>
+
+<h2>Method</h2>
+<ul>
+<li><b>Rows.</b> One row is one line of verse. The names of the speakers, the headings of the acts and scenes, and the
+stage directions have rows of their own. Ramḥal calls an act <i>rosh</i> ("head") and a scene <i>ḥelek</i> ("part").</li>
+<li><b>English.</b> Close to the Hebrew, line for line; the meter and the rhymes at the ends of the scenes are not
+kept.</li>
+<li><b>Biblical phrases.</b> The verse is built from phrases of the Bible. References in gray brackets identify them;
+each was checked against the Hebrew text of the verse. Verse numbers are those of the Hebrew Bible.</li>
+<li><b>Angle brackets</b> ⟨ ⟩ stand for the square brackets of the edition: words that the editor added.</li>
+<li><b>Uncertain renderings</b> have the mark ⚠ and a note at the end of the page.</li>
+<li><b>Translator.</b> The translation is by Claude (Anthropic), directed and reviewed by Ezra Brand.</li>
+</ul>"""
+
+WORK = {"schema": 1, "slug": SLUG, "order": 26, "kind": "translation",
+        "title": "Moses Ḥayyim Luzzatto, *Ma'aseh Shimshon*", "short_title": "*Ma'aseh Shimshon*",
+        "title_he": TITLE_HE, "author": "Moses Ḥayyim Luzzatto (Ramḥal, 1707–1746)", "source_lang": "Hebrew",
+        "status_label": "In progress · the speakers and Act 1, scenes 1–4",
+        "start": "part-01.html", "start_label": "Act 1",
+        "summary": "Ramḥal's play on Samson, written in his youth: Hebrew verse with an English translation line "
+                   "by line.",
+        "base_edition": {"label": "Tel Aviv: Dvir, 1927 (ed. S. Ginzburg); text from Project Ben-Yehuda",
+                         "scan_url": "https://hebrewbooks.org/44075"},
+        "method": "Line-aligned Hebrew and English; the typed Hebrew text compared with the scan.",
+        "cite": "Moses Ḥayyim Luzzatto, *Ma'aseh Shimshon*, Hebrew text with English translation, ed. Ezra Brand. "
+                "Open Seforim",
+        "url": "https://openseforim.org/maaseh-shimshon/", "repo": "https://github.com/openseforim/maaseh-shimshon",
+        "licence": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"}}
