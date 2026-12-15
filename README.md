@@ -1,9 +1,15 @@
 # Moses Ḥayyim Luzzatto (Ramḥal), *Ma'aseh Shimshon*
 
-The pages are built by GitHub Actions on every push and once a day (`.github/workflows/build.yml`, with the shared build kit [openseforim/kit](https://github.com/openseforim/kit)); `docs/*.html` and `docs/work.json` are not committed. To preview locally: `py -3.13 scripts/build_site.py` (needs the kit: `py -3.13 -m pip install -e ../openseforim-kit`).
-
 Hebrew text with an English translation line by line, for [Open Seforim](https://openseforim.org).
 Site: <https://openseforim.org/maaseh-shimshon/>. Pilot published 10-Dec-2026; the whole play 10-Dec-2026.
+
+<!-- top block: made by openseforim-kit/scripts/readme_top_block.py; edit work.json, not these lines -->
+**[Read it at openseforim.org/maaseh-shimshon](https://openseforim.org/maaseh-shimshon/)**
+
+- **Status:** Complete · 3 acts, 1,030 lines of verse
+- **Cite:** Moses Ḥayyim Luzzatto, *Ma'aseh Shimshon*, Hebrew text with English translation, ed. Ezra Brand. Open Seforim, <https://openseforim.org/maaseh-shimshon/>.
+- **Found a mistake?** [Open an issue](https://github.com/openseforim/maaseh-shimshon/issues) on this repository.
+<!-- end of top block -->
 
 ## Status
 
@@ -73,3 +79,7 @@ Might (הגבורה), Desire (החשק), Deceit (המרמה), Bribery (השחד)
 ## Licence
 
 Text and translation: CC BY-SA 4.0. Translation by Claude (Anthropic), directed and reviewed by Ezra Brand.
+
+## For developers
+
+The pages are built by GitHub Actions on every push and once a day (`.github/workflows/build.yml`, with the shared build kit [openseforim/kit](https://github.com/openseforim/kit)); `docs/*.html` and `docs/work.json` are not committed. To preview locally: `py -3.13 scripts/build_site.py` (needs the kit: `py -3.13 -m pip install -e ../openseforim-kit`).
