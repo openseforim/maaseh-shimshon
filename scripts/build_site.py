@@ -3,7 +3,7 @@
 Usage: py -3.13 scripts/build_site.py              the whole reader
        py -3.13 scripts/build_site.py --show NN    print the Hebrew of part NN as the build sees it
        py -3.13 scripts/build_site.py --check NN   check part NN (counts, note calls, ⚠ marks); writes no file
-The parts that the verse readers share are in openseforim-site/tools/oslib.py ("line-aligned readers").
+The parts that the verse readers share are in the build kit, oskit.oslib (openseforim/kit) ("line-aligned readers").
 
 Inputs (in data/):
   he_all.json          from extract_hebrew.py: blocks (kind, act, scene, lines, calls)
@@ -29,8 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 e = html.escape
 HEADS = {"title", "act", "scene", "speaker", "stage"}
 
-sys.path.insert(0, str(ROOT.parent / "openseforim-site" / "tools"))
-import oslib  # noqa: E402  (the shared build library: openseforim-site/tools/oslib.py)
+from oskit import oslib  # noqa: E402  # the shared build kit (openseforim/kit, module oskit.oslib)
 HEAD, read_english = oslib.HEAD_LINES, oslib.read_lines
 
 
