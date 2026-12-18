@@ -119,3 +119,17 @@ WORK = {"schema": 1, "slug": SLUG, "order": 26, "kind": "translation",
                 "Open Seforim",
         "url": "https://openseforim.org/maaseh-shimshon/", "repo": "https://github.com/openseforim/maaseh-shimshon",
         "licence": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"}}
+
+# --- the names and lines of the pages (read by the build kit's play builder, oskit.play) ---
+SHORT = "Luzzatto, Ma'aseh Shimshon"
+TITLE_HTML = "Moses Ḥayyim Luzzatto, <i>Ma'aseh Shimshon</i>"
+SUBTITLE = 'The Story of Samson: a Hebrew play in verse, with an English translation line by line'
+BACKGROUND_BLURB = 'Ramḥal and his play on Samson: the author, the form, the plot, the manuscript and the edition'
+ED_NOTE = "the editor's note {n}"   # the name of one note of the edition
+ED_HEAD = "The editor's notes (S. Ginzburg, 1927)"
+# "About this text" of a part page; {n} is the number of verse lines
+PART_ABOUT = """{n} lines of verse. One row is one line of verse; the names of the speakers and the stage directions
+have rows of their own. References in <span class="ref">[gray brackets]</span> are the translator's identifications of
+biblical phrases, each checked against the verse. <a class="warn" href="#notes">⚠</a> marks an uncertain rendering.
+A small number is the call of a note of the editor, S. Ginzburg (1927). Angle brackets ⟨ ⟩ are the square brackets
+of the edition. "p. 5" is the start of a page of the edition, with a link to the scan."""
