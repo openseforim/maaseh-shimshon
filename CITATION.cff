@@ -9,10 +9,18 @@ abstract: "Ramḥal's play on Samson, written in his youth: Hebrew verse with an
 license: CC-BY-SA-4.0
 url: "https://openseforim.org/maaseh-shimshon/"
 repository-code: "https://github.com/openseforim/maaseh-shimshon"
+languages:
+  - eng
+  - heb
 keywords:
   - "Judaica"
   - "Hebrew"
   - "digital humanities"
   - "translation"
   - "digital edition"
+  - "Moses Hayyim Luzzatto"
+  - "Ramhal"
+  - "Hebrew drama"
+  - "Samson"
+  - "verse drama"
 doi: "10.5281/zenodo.25419285"
