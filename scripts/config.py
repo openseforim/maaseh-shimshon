@@ -117,7 +117,7 @@ WORK = {"schema": 1, "slug": SLUG, "order": 26, "kind": "translation",
         "method": "Line-aligned Hebrew and English; the typed Hebrew text compared with the scan.",
         "cite": "Moses Ḥayyim Luzzatto, *Ma'aseh Shimshon*, Hebrew text with English translation, ed. Ezra Brand. "
                 "Open Seforim",
-        "url": "https://openseforim.org/maaseh-shimshon/", "repo": "https://github.com/openseforim/maaseh-shimshon",
+        "url": "https://openseforim.org/maaseh-shimshon/", "repo": "https://github.com/openseforim/maaseh-shimshon", "doi": "10.5281/zenodo.25419285",
         "licence": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"}}
 
 # --- the names and lines of the pages (read by the build kit's play builder, oskit.play) ---
