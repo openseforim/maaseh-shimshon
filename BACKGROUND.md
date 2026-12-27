@@ -119,7 +119,8 @@ Joseph Almanzi, Luzzatto's first biographer, knew of it and printed a few lines 
 *Kerem Ḥemed*; the rest stayed unknown. Simon Ginzburg, who was writing a book on Luzzatto, looked for it with the help of Alexander Marx, librarian of the Jewish Theological Seminary in New York. The trail led from
 Italy to Amsterdam, to Berlin, and at last to Frankfurt am Main. There Aron Freimann found the manuscript and sent
 it to them in New York. Ginzburg describes "a collection of small leaves, yellowish with age". It is the only known
-copy of the play.
+copy of the play. It is now Ms. hebr. oct. 15 of the University Library in Frankfurt
+([images](https://nbn-resolving.de/urn:nbn:de:hebis:30:2-8092)); the play is on fols. 117v–145v.
 
 The Dvir publishing house of Tel Aviv, where the poet Ḥayyim Naḥman Bialik planned the edition with Ginzburg, printed Luzzatto's three plays
 in 1927 in two forms: together in one volume, *Sefer ha-Maḥazot*, with a long introduction by Ginzburg, and each

@@ -62,6 +62,8 @@ of Modern Hebrew Literature* (Philadelphia: Jewish Publication Society, 1931); a
 
 ### 1.3 The present shelfmark and the images
 
+**Settled on 27-Dec-2026: see §10.** The points below are the state of 10-Dec-2026.
+
 - **Frankfurt am Main, Universitätsbibliothek J. C. Senckenberg, Ms. Oct. 15; autograph of *Leshon Limmudim*,
   dated 5484 (1724); Ktiv record 990001377980205171; microfilm F 4223**: **not verified (GPT lead)**. The Ktiv page
   ([link](https://www.nli.org.il/he/discover/manuscripts/hebrew-manuscripts/itempage?docId=PNX_MANUSCRIPTS990001377980205171&scope=KTIV&vid=KTIV))
@@ -270,7 +272,7 @@ Not confirmed (pages not opened):
 
 ## 9. Open questions / not found
 
-1. Is Frankfurt Ms. Oct. 15 the manuscript, and are its images public? (Open the Ktiv page and the Frankfurt URN by
+1. **Answered 27-Dec-2026: yes, see §10.** Is Frankfurt Ms. Oct. 15 the manuscript, and are its images public? (Open the Ktiv page and the Frankfurt URN by
    hand.) If the images are public, the play's readings can be checked against the manuscript itself, and a
    "Manuscript" view could stand beside the "Scan" view.
 2. Is the manuscript an autograph? Ginzburg's notes once say "the copyist".
@@ -283,3 +285,19 @@ Not confirmed (pages not opened):
 8. Any complete translation: none found. Levy 1930 (excerpts) not opened.
 9. A study naming a specific Italian model for this play: not found.
 10. Sefaria and Daat: not checked.
+
+## 10. The play in the Frankfurt manuscript (27-Dec-2026)
+
+Lead: an email of Baal Shem Tov House Press (baalshemtovhouse.com). Checked here on the library's own PDF
+(`openseforim-scans/scans/ramhal-maaseh-shimshon/frankfurt_ms-hebr-oct-15_leshon-limmudim.pdf`, 336 pages).
+
+- The play is on **PDF pages 236–292 = fols. 117v–145v**. Page 236 opens with "שמשון במחנה דן בין צרעה ובין אשתאול" and
+  Act 1, scene 1; page 292 has the last lines. It has no title there. The description of the allegorical figures, which the
+  1927 edition prints before the play, starts on page 293 (fol. 146r).
+- The press's new vocalized edition (2026; PDF beside the manuscript, `baal-shem-tov-house-press_2026.pdf`) follows the 1927
+  text and lists, on its printed pages 122–123, 46 places where it goes back to the manuscript.
+- Confirmed here on the images, only some of the 46: 1.11 אשכב, not אשכח (our ⚠1 of part 3); 2.7 לנוס, not לנום; 2.7 המרגיז
+  ארץ, not מרגיז הארץ; 3.7 כמות גבור, not כמו גבור; the figure of Bribery, רחבה ופתוחה, not רחב ופתוח. Not decided from the
+  image: 3.1 החשק / החיק. The others are **not checked**. The text of the reader is not changed.
+- Autograph: the press reports that the library's printed catalogue says so, and that the hand of the signed leaves looks
+  different to them. Not checked here; still open.

@@ -41,17 +41,15 @@ The whole play: 1,030 lines of verse, 288 other rows (headings, speakers, stage 
 - **Edition:** the first edition, ed. Simon Ginzburg (Tel Aviv: Dvir, 5687 = 1927), from the manuscript. 63 pages in
   the scan: title, the publisher's note, Ginzburg's introduction (Roman page numbers), then the play (Hebrew page
   numbers; printed page = file page of the PDF − 10). Ginzburg died in 1944.
-- **Scan:** [HebrewBooks 44075](https://hebrewbooks.org/44075) (1-bit). It is not on disk: the pages of the pilot
-  were read in the site's viewer. HebrewBooks blocks the app's browser pane (Cloudflare); the Chrome DevTools browser
+- **Scan:** [HebrewBooks 44075](https://hebrewbooks.org/44075) (1-bit). HebrewBooks blocks the app's browser pane (Cloudflare); the Chrome DevTools browser
   opens it. Not found on archive.org.
 - **Typed text:** Project Ben-Yehuda work 7800 (`txt/p167/m7800.txt` of the public-domain dump), vocalized, with the
   editor's notes. Kept in `source/` (not in git).
 - **Source survey:** `RESEARCH.md` (10-Dec-2026, by a research agent, with a check of GPT's answer in
   `GPT-SEARCH-ANSWER-10-Dec-2026.md`; the prompt is `GPT-SEARCH-PROMPT.md`). Main points: the Ben-Yehuda page names
   Schirmann's anthology (Berlin 1934) as its source, which reprints the 1927 text with Ginzburg's notes; the
-  manuscript is reported at Frankfurt UB, Ms. Oct. 15, with a digital copy
-  (<https://nbn-resolving.de/urn:nbn:de:hebis:30:2-8092>), not verified: Frankfurt and Ktiv stop automated browsers,
-  so a person must open the links; later editions (Habermann 1949/50, Jonah David 1967) are in copyright; no
+  manuscript is Frankfurt UB, Ms. hebr. oct. 15 (<https://nbn-resolving.de/urn:nbn:de:hebis:30:2-8092>), and the play
+  is on pages 236–292 of the library's PDF, fols. 117v–145v (`RESEARCH.md` §10); later editions (Habermann 1949/50, Jonah David 1967) are in copyright; no
   complete translation is known.
 - **Background page:** `BACKGROUND.md`, built as `docs/background.html`.
 - **Not translated here:** Ginzburg's introduction (pp. V ff. of the edition).
