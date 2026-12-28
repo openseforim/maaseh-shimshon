@@ -120,6 +120,7 @@ a.pg, a.by { font: .72rem system-ui, sans-serif; color: var(--accent); text-deco
 a.pg::after { content: " · scan"; }
 a.by { border-color: var(--rule); color: var(--muted); }
 a.pg:hover, a.by:hover { background: var(--hl); }
+.he a.pg { margin-right: .9em; }   /* the button runs left to right inside a Hebrew line: this is the side of the Hebrew words */
 .ednotes { list-style: none; padding-left: 0; }
 /* an editor's note: its number, then the Hebrew of the note, then the English (the source text comes first) */
 .ednotes li { display: grid; grid-template-columns: auto 1fr; column-gap: .6em; margin-bottom: .9em; }
